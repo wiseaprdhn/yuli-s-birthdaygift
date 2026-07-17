@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Yuli ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        cursive: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        rose: {
+                            crimson: '#9b2226',
+                            deep: '#780000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.5); }
+        @keyframes pulseGold { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(155, 34, 38, 0.5); } 50% { transform: scale(1.05); box-shadow: 0 0 20px 8px rgba(155, 34, 38, 0.2); } }
+        .wax-seal-pulse { animation: pulseGold 2.5s infinite; }
+        .polaroid-card:hover { transform: scale(1.05) translateY(-10px); box-shadow: 0 25px 50px -12px rgba(155, 34, 38, 0.2); z-index: 10; transition: all 0.5s ease; }
+        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #FFF5F5; } ::-webkit-scrollbar-thumb { background: #9b2226; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#FFFDF9] text-stone-800 font-sans overflow-x-hidden relative min-h-screen">
+
+    <!-- INTRO: SCREEN AMPLOP -->
+    <div id="envelopeScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-tr from-[#FFF5F5] via-[#FFFDF9] to-[#FCE7F3] p-4 transition-all duration-1000">
+        <h1 class="font-cursive text-rose-crimson text-4xl mb-8">Yuli Sayang</h1>
+        <div class="relative w-full max-w-[340px] h-[240px] cursor-pointer group" onclick="openLoveEnvelope()">
+            <div class="absolute inset-0 bg-[#F5E6E8] rounded-2xl shadow-xl"></div>
+            <div id="waxSeal" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 wax-seal-pulse w-16 h-16 bg-[#9b2226] rounded-full flex items-center justify-center shadow-lg border-2 border-white/50"></div>
+        </div>
+    </div>
+
+    <main id="mainContent" class="hidden relative z-10 w-full min-h-screen pt-20 pb-32">
+        <section class="max-w-4xl mx-auto px-4 text-center mb-20">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-stone-900">Happy 23rd Birthday,<br><span class="font-cursive text-rose-crimson text-6xl italic">Yuli</span></h1>
+        </section>
+
+        <!-- GALERI 10 FOTO (Menggunakan format .jpeg) -->
+        <section class="max-w-6xl mx-auto px-4 mb-24">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <script>
+                    for(let i=1; i<=10; i++) {
+                        document.write(`
+                            <div class="polaroid-card bg-white p-3 pb-6 shadow-xl border border-stone-100 cursor-pointer" onclick="openPhotoModal(this)">
+                                <img src="yuli${i}.jpeg" onerror="this.src='https://placehold.co/400x500?text=Foto+${i}'" class="w-full aspect-[4/5] object-cover">
+                                <p class="font-cursive text-xl text-center mt-3">Sayangku ❤️</p>
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+        </section>
+
+        <footer class="text-center mt-24">
+            <p class="font-cursive text-3xl text-rose-deep">Happy 23rd Birthday, Ni Kadek Yuliantari ❤️</p>
+        </footer>
+    </main>
+
+    <div id="photoModal" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/90 p-4" onclick="closePhotoModal()">
+        <img id="modalImage" class="max-h-[70vh] rounded-lg shadow-2xl">
+    </div>
+
+    <script>
+        function openLoveEnvelope() {
+            document.getElementById('envelopeScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('envelopeScreen').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+            }, 1000);
+        }
+        function openPhotoModal(el) {
+            document.getElementById('photoModal').classList.remove('hidden');
+            document.getElementById('modalImage').src = el.querySelector('img').src;
+        }
+        function closePhotoModal() { document.getElementById('photoModal').classList.add('hidden'); }
+    </script>
+</body>
+</html>
